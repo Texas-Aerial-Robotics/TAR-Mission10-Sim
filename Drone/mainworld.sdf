@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+
+<sdf version="1.9">
+
+  <model name="my_drone">
+
+    <link name="base_link">
+
+      <inertial>
+        <mass>0.5</mass>
+      </inertial>
+
+      <visual name="body_visual">
+        <geometry>
+          <box>
+            <size>0.2 0.2 0.05</size>
+          </box>
+        </geometry>
+      </visual>
+
+      <collision name="body_collision">
+        <geometry>
+          <box>
+            <size>0.2 0.2 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+
+    </link>
+
+  </model>
+
+</sdf>
