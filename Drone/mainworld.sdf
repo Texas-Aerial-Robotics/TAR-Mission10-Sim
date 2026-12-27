@@ -1,33 +1,67 @@
 <?xml version="1.0"?>
-
 <sdf version="1.9">
+  <world name="flat_green_world">
+    <gravity>0 0 -9.81</gravity>
 
-  <model name="my_drone">
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
 
-    <link name="base_link">
+    <scene>
+      <ambient>0.35 0.45 0.35 1</ambient>
+      <background>0.55 0.75 0.95 1</background>
+      <shadows>true</shadows>
+    </scene>
 
-      <inertial>
-        <mass>0.5</mass>
-      </inertial>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0.35 -0.5 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.9 0.9 0.8 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <direction>-0.35 0.25 -0.9</direction>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
 
-      <visual name="body_visual">
-        <geometry>
-          <box>
-            <size>0.2 0.2 0.05</size>
-          </box>
-        </geometry>
-      </visual>
+    <!-- Flat green grass surface -->
+    <model name="grass_ground">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="grass_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.08 0.35 0.08 1</ambient>
+            <diffuse>0.12 0.55 0.12 1</diffuse>
+            <specular>0.05 0.08 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
 
-      <collision name="body_collision">
-        <geometry>
-          <box>
-            <size>0.2 0.2 0.05</size>
-          </box>
-        </geometry>
-      </collision>
-
-    </link>
-
-  </model>
-
+    <!-- Load the quadcopter from the separate drone model file. -->
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>quadcopter</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+  </world>
 </sdf>
