@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="butterfly_competition_target">
+    <static>true</static>
+
+    <link name="target_body">
+
+      <collision name="target_collision">
+        <geometry>
+          <box>
+            <size>0.14 0.24 0.07</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Center body -->
+      <visual name="center_body">
+        <pose>0 0 0.035 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.025</radius>
+            <length>0.07</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.15 0.35 0.12 1</ambient>
+          <diffuse>0.25 0.55 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Left wing -->
+      <visual name="left_wing">
+        <pose>0 0.075 0.025 0 0 0.3</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.10 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.35 0.12 1</ambient>
+          <diffuse>0.25 0.55 0.18 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Right wing -->
+      <visual name="right_wing">
+        <pose>0 -0.075 0.025 0 0 -0.3</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.10 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.35 0.12 1</ambient>
+          <diffuse>0.25 0.55 0.18 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>

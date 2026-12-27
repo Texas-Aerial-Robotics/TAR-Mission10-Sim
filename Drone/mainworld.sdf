@@ -1,67 +1,1214 @@
 <?xml version="1.0"?>
 <sdf version="1.9">
-  <world name="flat_green_world">
+  <world name="iarc_all_landscapes_training">
     <gravity>0 0 -9.81</gravity>
-
     <physics name="default_physics" type="ode">
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
     </physics>
-
-    <scene>
-      <ambient>0.35 0.45 0.35 1</ambient>
-      <background>0.55 0.75 0.95 1</background>
-      <shadows>true</shadows>
-    </scene>
-
-    <light name="sun" type="directional">
-      <pose>0 0 10 0.35 -0.5 0</pose>
-      <cast_shadows>true</cast_shadows>
-      <diffuse>0.9 0.9 0.8 1</diffuse>
-      <specular>0.25 0.25 0.25 1</specular>
-      <direction>-0.35 0.25 -0.9</direction>
-      <attenuation>
-        <range>1000</range>
-        <constant>0.9</constant>
-        <linear>0.01</linear>
-        <quadratic>0.001</quadratic>
-      </attenuation>
-    </light>
-
-    <!-- Flat green grass surface -->
-    <model name="grass_ground">
+    <scene><ambient>0.30 0.34 0.38 1</ambient><background>0.45 0.58 0.72 1</background><shadows>true</shadows></scene>
+    <!-- Ten competition landscapes, ten active drones, and seven bombs per landscape. -->
+    <!-- Landscape 01: bright_day; source world remains in Drone/worlds. -->
+    <model name="landscape_01_bright_day">
       <static>true</static>
+      <pose>-36 10 0 0 0 0</pose>
       <link name="ground_link">
-        <collision name="ground_collision">
-          <geometry>
-            <plane>
-              <normal>0 0 1</normal>
-              <size>100 100</size>
-            </plane>
-          </geometry>
-        </collision>
-        <visual name="grass_visual">
-          <geometry>
-            <plane>
-              <normal>0 0 1</normal>
-              <size>100 100</size>
-            </plane>
-          </geometry>
-          <material>
-            <ambient>0.08 0.35 0.08 1</ambient>
-            <diffuse>0.12 0.55 0.12 1</diffuse>
-            <specular>0.05 0.08 0.05 1</specular>
-          </material>
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.16 0.48 0.12 1</ambient><diffuse>0.16 0.48 0.12 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 -5 0.23 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.63 0.41 0.45</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.63 0.41 0.45</size></box></geometry><material><ambient>0.28 0.27 0.23 1</ambient><diffuse>0.28 0.27 0.23 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>5 -4 0.28 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.77 0.50 0.55</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.77 0.50 0.55</size></box></geometry><material><ambient>0.28 0.27 0.23 1</ambient><diffuse>0.28 0.27 0.23 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>-5 5 0.17 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.28 0.27 0.23 1</ambient><diffuse>0.28 0.27 0.23 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>6 5 0.25 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.28 0.27 0.23 1</ambient><diffuse>0.28 0.27 0.23 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>0 6 0.15 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.28 0.27 0.23 1</ambient><diffuse>0.28 0.27 0.23 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_01_light" type="point">
+      <pose>-36 10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>1 0.95 0.85 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_01</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>-42 4 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_01">
+      <static>true</static>
+      <pose>-42 4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
         </visual>
       </link>
     </model>
-
-    <!-- Load the quadcopter from the separate drone model file. -->
+    <model name="corner_B_landscape_01">
+      <static>true</static>
+      <pose>-30 16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_01</name>
+      <pose>-40 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_02</name>
+      <pose>-36 6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_03</name>
+      <pose>-32 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_04</name>
+      <pose>-40 10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_05</name>
+      <pose>-32 10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_06</name>
+      <pose>-38 14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 01. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_01_07</name>
+      <pose>-34 14 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 02: overcast; source world remains in Drone/worlds. -->
+    <model name="landscape_02_overcast">
+      <static>true</static>
+      <pose>-18 10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.18 0.34 0.16 1</ambient><diffuse>0.18 0.34 0.16 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 -2 0.17 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.35 0.36 0.34 1</ambient><diffuse>0.35 0.36 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>-4 6 0.25 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.35 0.36 0.34 1</ambient><diffuse>0.35 0.36 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>4 5 0.20 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.56 0.36 0.40</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.56 0.36 0.40</size></box></geometry><material><ambient>0.35 0.36 0.34 1</ambient><diffuse>0.35 0.36 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>6 -5 0.30 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.84 0.54 0.60</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.84 0.54 0.60</size></box></geometry><material><ambient>0.35 0.36 0.34 1</ambient><diffuse>0.35 0.36 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>1 -6 0.15 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.35 0.36 0.34 1</ambient><diffuse>0.35 0.36 0.34 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_02_light" type="point">
+      <pose>-18 10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.60 0.63 0.66 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
     <include>
       <uri>file://drone.sdf</uri>
-      <name>quadcopter</name>
-      <pose>0 0 0 0 0 0</pose>
+      <name>drone_landscape_02</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>-24 4 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_02">
+      <static>true</static>
+      <pose>-24 4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_02">
+      <static>true</static>
+      <pose>-12 16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_01</name>
+      <pose>-22 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_02</name>
+      <pose>-18 6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_03</name>
+      <pose>-14 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_04</name>
+      <pose>-22 10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_05</name>
+      <pose>-14 10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_06</name>
+      <pose>-20 14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 02. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_02_07</name>
+      <pose>-16 14 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 03: early_morning; source world remains in Drone/worlds. -->
+    <model name="landscape_03_early_morning">
+      <static>true</static>
+      <pose>0 10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.13 0.40 0.11 1</ambient><diffuse>0.13 0.40 0.11 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-5 -6 0.25 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.42 0.30 0.22 1</ambient><diffuse>0.42 0.30 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>4 -5 0.17 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.42 0.30 0.22 1</ambient><diffuse>0.42 0.30 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>-6 4 0.33 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.91 0.59 0.65</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.91 0.59 0.65</size></box></geometry><material><ambient>0.42 0.30 0.22 1</ambient><diffuse>0.42 0.30 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>5 3 0.15 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.42 0.30 0.22 1</ambient><diffuse>0.42 0.30 0.22 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>0 6 0.23 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.63 0.41 0.45</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.63 0.41 0.45</size></box></geometry><material><ambient>0.42 0.30 0.22 1</ambient><diffuse>0.42 0.30 0.22 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_03_light" type="point">
+      <pose>0 10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>1 0.57 0.30 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_03</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>-6 4 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_03">
+      <static>true</static>
+      <pose>-6 4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_03">
+      <static>true</static>
+      <pose>6 16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_01</name>
+      <pose>-4 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_02</name>
+      <pose>0 6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_03</name>
+      <pose>4 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_04</name>
+      <pose>-4 10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_05</name>
+      <pose>4 10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_06</name>
+      <pose>-2 14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 03. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_03_07</name>
+      <pose>2 14 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 04: sunset; source world remains in Drone/worlds. -->
+    <model name="landscape_04_sunset">
+      <static>true</static>
+      <pose>18 10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.12 0.31 0.10 1</ambient><diffuse>0.12 0.31 0.10 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 5 0.23 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.63 0.41 0.45</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.63 0.41 0.45</size></box></geometry><material><ambient>0.36 0.22 0.17 1</ambient><diffuse>0.36 0.22 0.17 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>5 5 0.28 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.77 0.50 0.55</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.77 0.50 0.55</size></box></geometry><material><ambient>0.36 0.22 0.17 1</ambient><diffuse>0.36 0.22 0.17 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>-5 -4 0.15 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.36 0.22 0.17 1</ambient><diffuse>0.36 0.22 0.17 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>6 -3 0.25 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.36 0.22 0.17 1</ambient><diffuse>0.36 0.22 0.17 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>0 -6 0.17 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.36 0.22 0.17 1</ambient><diffuse>0.36 0.22 0.17 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_04_light" type="point">
+      <pose>18 10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>1 0.38 0.20 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_04</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>12 4 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_04">
+      <static>true</static>
+      <pose>12 4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_04">
+      <static>true</static>
+      <pose>24 16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_01</name>
+      <pose>14 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_02</name>
+      <pose>18 6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_03</name>
+      <pose>22 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_04</name>
+      <pose>14 10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_05</name>
+      <pose>22 10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_06</name>
+      <pose>16 14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 04. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_04_07</name>
+      <pose>20 14 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 05: dim_dawn; source world remains in Drone/worlds. -->
+    <model name="landscape_05_dim_dawn">
+      <static>true</static>
+      <pose>36 10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.09 0.26 0.10 1</ambient><diffuse>0.09 0.26 0.10 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 -5 0.28 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.77 0.50 0.55</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.77 0.50 0.55</size></box></geometry><material><ambient>0.22 0.25 0.28 1</ambient><diffuse>0.22 0.25 0.28 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>5 -5 0.17 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.22 0.25 0.28 1</ambient><diffuse>0.22 0.25 0.28 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>-6 5 0.20 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.56 0.36 0.40</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.56 0.36 0.40</size></box></geometry><material><ambient>0.22 0.25 0.28 1</ambient><diffuse>0.22 0.25 0.28 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>4 6 0.33 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.91 0.59 0.65</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.91 0.59 0.65</size></box></geometry><material><ambient>0.22 0.25 0.28 1</ambient><diffuse>0.22 0.25 0.28 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>1 0 0.15 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.22 0.25 0.28 1</ambient><diffuse>0.22 0.25 0.28 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_05_light" type="point">
+      <pose>36 10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.42 0.52 0.72 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_05</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>30 4 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_05">
+      <static>true</static>
+      <pose>30 4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_05">
+      <static>true</static>
+      <pose>42 16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_01</name>
+      <pose>32 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_02</name>
+      <pose>36 6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_03</name>
+      <pose>40 6 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_04</name>
+      <pose>32 10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_05</name>
+      <pose>40 10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_06</name>
+      <pose>34 14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 05. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_05_07</name>
+      <pose>38 14 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 06: hard_shadows; source world remains in Drone/worlds. -->
+    <model name="landscape_06_hard_shadows">
+      <static>true</static>
+      <pose>-36 -10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.20 0.50 0.12 1</ambient><diffuse>0.20 0.50 0.12 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-5 -5 0.25 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.30 0.28 0.24 1</ambient><diffuse>0.30 0.28 0.24 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>-1 -6 0.15 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.30 0.28 0.24 1</ambient><diffuse>0.30 0.28 0.24 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>5 -4 0.30 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.84 0.54 0.60</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.84 0.54 0.60</size></box></geometry><material><ambient>0.30 0.28 0.24 1</ambient><diffuse>0.30 0.28 0.24 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>-6 5 0.20 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.56 0.36 0.40</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.56 0.36 0.40</size></box></geometry><material><ambient>0.30 0.28 0.24 1</ambient><diffuse>0.30 0.28 0.24 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>5 5 0.17 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.30 0.28 0.24 1</ambient><diffuse>0.30 0.28 0.24 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_06_light" type="point">
+      <pose>-36 -10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>1 1 0.92 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_06</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>-42 -16 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_06">
+      <static>true</static>
+      <pose>-42 -16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_06">
+      <static>true</static>
+      <pose>-30 -4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_01</name>
+      <pose>-40 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_02</name>
+      <pose>-36 -14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_03</name>
+      <pose>-32 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_04</name>
+      <pose>-40 -10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_05</name>
+      <pose>-32 -10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_06</name>
+      <pose>-38 -6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 06. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_06_07</name>
+      <pose>-34 -6 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 07: soft_shadows; source world remains in Drone/worlds. -->
+    <model name="landscape_07_soft_shadows">
+      <static>true</static>
+      <pose>-18 -10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.17 0.42 0.15 1</ambient><diffuse>0.17 0.42 0.15 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 0 0.23 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.63 0.41 0.45</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.63 0.41 0.45</size></box></geometry><material><ambient>0.38 0.39 0.37 1</ambient><diffuse>0.38 0.39 0.37 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>-3 6 0.15 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.38 0.39 0.37 1</ambient><diffuse>0.38 0.39 0.37 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>3 6 0.28 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.77 0.50 0.55</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.77 0.50 0.55</size></box></geometry><material><ambient>0.38 0.39 0.37 1</ambient><diffuse>0.38 0.39 0.37 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>6 0 0.17 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.38 0.39 0.37 1</ambient><diffuse>0.38 0.39 0.37 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>0 -6 0.25 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.38 0.39 0.37 1</ambient><diffuse>0.38 0.39 0.37 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_07_light" type="point">
+      <pose>-18 -10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.72 0.75 0.78 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_07</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>-24 -16 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_07">
+      <static>true</static>
+      <pose>-24 -16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_07">
+      <static>true</static>
+      <pose>-12 -4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_01</name>
+      <pose>-22 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_02</name>
+      <pose>-18 -14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_03</name>
+      <pose>-14 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_04</name>
+      <pose>-22 -10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_05</name>
+      <pose>-14 -10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_06</name>
+      <pose>-20 -6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 07. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_07_07</name>
+      <pose>-16 -6 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 08: warm_noon; source world remains in Drone/worlds. -->
+    <model name="landscape_08_warm_noon">
+      <static>true</static>
+      <pose>0 -10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.24 0.48 0.10 1</ambient><diffuse>0.24 0.48 0.10 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 -4 0.15 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.47 0.34 0.20 1</ambient><diffuse>0.47 0.34 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>6 -5 0.23 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.63 0.41 0.45</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.63 0.41 0.45</size></box></geometry><material><ambient>0.47 0.34 0.20 1</ambient><diffuse>0.47 0.34 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>-5 5 0.30 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.84 0.54 0.60</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.84 0.54 0.60</size></box></geometry><material><ambient>0.47 0.34 0.20 1</ambient><diffuse>0.47 0.34 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>2 6 0.17 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.47 0.34 0.20 1</ambient><diffuse>0.47 0.34 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>5 2 0.15 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.47 0.34 0.20 1</ambient><diffuse>0.47 0.34 0.20 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_08_light" type="point">
+      <pose>0 -10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>1 0.82 0.58 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_08</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>-6 -16 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_08">
+      <static>true</static>
+      <pose>-6 -16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_08">
+      <static>true</static>
+      <pose>6 -4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_01</name>
+      <pose>-4 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_02</name>
+      <pose>0 -14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_03</name>
+      <pose>4 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_04</name>
+      <pose>-4 -10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_05</name>
+      <pose>4 -10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_06</name>
+      <pose>-2 -6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 08. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_08_07</name>
+      <pose>2 -6 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 09: cool_evening; source world remains in Drone/worlds. -->
+    <model name="landscape_09_cool_evening">
+      <static>true</static>
+      <pose>18 -10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.10 0.32 0.16 1</ambient><diffuse>0.10 0.32 0.16 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 4 0.25 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.70 0.45 0.50</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.70 0.45 0.50</size></box></geometry><material><ambient>0.25 0.29 0.34 1</ambient><diffuse>0.25 0.29 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>5 6 0.17 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.25 0.29 0.34 1</ambient><diffuse>0.25 0.29 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>-5 -5 0.20 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.56 0.36 0.40</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.56 0.36 0.40</size></box></geometry><material><ambient>0.25 0.29 0.34 1</ambient><diffuse>0.25 0.29 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>6 -3 0.28 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.77 0.50 0.55</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.77 0.50 0.55</size></box></geometry><material><ambient>0.25 0.29 0.34 1</ambient><diffuse>0.25 0.29 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>0 6 0.15 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.25 0.29 0.34 1</ambient><diffuse>0.25 0.29 0.34 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_09_light" type="point">
+      <pose>18 -10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.52 0.62 0.92 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_09</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>12 -16 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_09">
+      <static>true</static>
+      <pose>12 -16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_09">
+      <static>true</static>
+      <pose>24 -4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_01</name>
+      <pose>14 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_02</name>
+      <pose>18 -14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_03</name>
+      <pose>22 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_04</name>
+      <pose>14 -10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_05</name>
+      <pose>22 -10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_06</name>
+      <pose>16 -6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 09. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_09_07</name>
+      <pose>20 -6 0 0 0 0</pose>
+    </include>
+    <!-- Landscape 10: mixed_terrain; source world remains in Drone/worlds. -->
+    <model name="landscape_10_mixed_terrain">
+      <static>true</static>
+      <pose>36 -10 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry></collision>
+        <visual name="ground_visual"><geometry><plane><normal>0 0 1</normal><size>16 16</size></plane></geometry><material><ambient>0.14 0.40 0.12 1</ambient><diffuse>0.14 0.40 0.12 1</diffuse><specular>0.04 0.05 0.04 1</specular></material></visual>
+      </link>
+      <link name="rock_1">
+        <pose>-6 -5 0.33 0.12 0.08 0.000</pose>
+        <collision name="rock_collision"><geometry><box><size>0.91 0.59 0.65</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.91 0.59 0.65</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+      <link name="rock_2">
+        <pose>-3 -6 0.15 0.12 0.08 0.710</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+      <link name="rock_3">
+        <pose>5 -5 0.20 0.12 0.08 0.020</pose>
+        <collision name="rock_collision"><geometry><box><size>0.56 0.36 0.40</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.56 0.36 0.40</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+      <link name="rock_4">
+        <pose>-6 5 0.15 0.12 0.08 0.730</pose>
+        <collision name="rock_collision"><geometry><box><size>0.42 0.27 0.30</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.42 0.27 0.30</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+      <link name="rock_5">
+        <pose>1 6 0.28 0.12 0.08 0.040</pose>
+        <collision name="rock_collision"><geometry><box><size>0.77 0.50 0.55</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.77 0.50 0.55</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+      <link name="rock_6">
+        <pose>6 4 0.17 0.12 0.08 0.750</pose>
+        <collision name="rock_collision"><geometry><box><size>0.49 0.32 0.35</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.49 0.32 0.35</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+      <link name="rock_7">
+        <pose>0 -1 0.13 0.12 0.08 0.060</pose>
+        <collision name="rock_collision"><geometry><box><size>0.35 0.23 0.25</size></box></geometry></collision>
+        <visual name="rock_visual"><geometry><box><size>0.35 0.23 0.25</size></box></geometry><material><ambient>0.40 0.32 0.25 1</ambient><diffuse>0.40 0.32 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+    <light name="landscape_10_light" type="point">
+      <pose>36 -10 14 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.84 0.86 0.78 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation><range>28</range><constant>0.7</constant><linear>0.015</linear><quadratic>0.001</quadratic></attenuation>
+    </light>
+    <include>
+      <uri>file://drone.sdf</uri>
+      <name>drone_landscape_10</name>
+      <!-- Start at corner A; the opposite diagonal corner is B. -->
+      <pose>30 -16 0 0 0 0</pose>
+    </include>
+    <model name="corner_A_landscape_10">
+      <static>true</static>
+      <pose>30 -16 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="A_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.05 0.25 0.95 1</ambient><diffuse>0.05 0.25 0.95 1</diffuse></material>
+        </visual>
+        <visual name="A_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>A</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="corner_B_landscape_10">
+      <static>true</static>
+      <pose>42 -4 0 0 0 0</pose>
+      <link name="corner_marker_link">
+        <visual name="B_marker">
+          <geometry><cylinder><radius>0.38</radius><length>0.025</length></cylinder></geometry>
+          <material><ambient>0.95 0.08 0.05 1</ambient><diffuse>0.95 0.08 0.05 1</diffuse></material>
+        </visual>
+        <visual name="B_label">
+          <pose>0 0 0.04 0 0 0</pose>
+          <geometry><text><string>B</string></text></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Bomb 1/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_01</name>
+      <pose>32 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 2/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_02</name>
+      <pose>36 -14 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 3/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_03</name>
+      <pose>40 -14 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 4/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_04</name>
+      <pose>32 -10 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 5/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_05</name>
+      <pose>40 -10 0 0 0 0</pose>
+    </include>
+    <!-- Bomb 6/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_06</name>
+      <pose>34 -6 0 0 0 3.14159</pose>
+    </include>
+    <!-- Bomb 7/7 for landscape 10. -->
+    <include>
+      <uri>file://bombs.sdf</uri>
+      <name>bomb_landscape_10_07</name>
+      <pose>38 -6 0 0 0 0</pose>
     </include>
   </world>
 </sdf>
+
